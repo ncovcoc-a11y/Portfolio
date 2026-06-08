@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Joelrey Luma - BSIT Student & Full Stack Developer at Davao del Norte State College. Portfolio showcasing web development projects, skills, and achievements.">
+<meta name="keywords" content="Joelrey Luma, BSIT, Full Stack Developer, Web Developer, Davao del Norte State College, PHP, Laravel, MySQL">
+<meta name="author" content="Joelrey Luma">
+<meta property="og:title" content="Joelrey Luma | Full Stack Developer & IT Student">
+<meta property="og:description" content="Transforming Ideas Into Digital Solutions Through Code and Creativity.">
+<meta property="og:type" content="website">
+<title>Joelrey Luma | Full Stack Developer & IT Student</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root {
+  --primary: #2563EB;
+  --secondary: #3B82F6;
+  --accent: #60A5FA;
+  --bg: #FFFFFF;
+  --section-bg: #F8FAFC;
+  --text-primary: #1E293B;
+  --text-secondary: #64748B;
+  --border: #E2E8F0;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 20px rgba(37,99,235,0.10), 0 2px 8px rgba(0,0,0,0.06);
+  --shadow-lg: 0 20px 60px rgba(37,99,235,0.12), 0 8px 24px rgba(0,0,0,0.06);
+  --gradient: linear-gradient(135deg, #2563EB 0%, #60A5FA 100%);
+  --gradient-soft: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
+  --radius: 16px;
+  --radius-sm: 10px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text-primary);overflow-x:hidden;}
+h1,h2,h3{font-family:'Syne',sans-serif;}
+
+/* LOADING */
+#loader{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:20px;transition:opacity .5s;}
+.loader-logo{font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.loader-bar{width:200px;height:3px;background:#E2E8F0;border-radius:99px;overflow:hidden;}
+.loader-fill{height:100%;background:var(--gradient);border-radius:99px;animation:loadfill 1.8s ease forwards;}
+@keyframes loadfill{from{width:0}to{width:100%}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;background:rgba(255,255,255,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid rgba(226,232,240,0.6);transition:all .3s;}
+nav.scrolled{padding:12px 40px;box-shadow:0 4px 24px rgba(37,99,235,0.08);}
+.nav-logo{font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;gap:32px;list-style:none;}
+.nav-links a{text-decoration:none;color:var(--text-secondary);font-weight:500;font-size:.9rem;letter-spacing:.02em;transition:color .2s;position:relative;}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--primary);border-radius:99px;transition:width .3s;}
+.nav-links a:hover{color:var(--primary);}
+.nav-links a:hover::after{width:100%;}
+.nav-cta{background:var(--gradient);color:#fff;padding:10px 22px;border-radius:99px;text-decoration:none;font-weight:600;font-size:.9rem;transition:transform .2s,box-shadow .2s;}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(37,99,235,0.3);}
+.hamburger{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;padding:8px;}
+.hamburger span{display:block;width:24px;height:2px;background:var(--text-primary);border-radius:99px;transition:all .3s;}
+.mobile-menu{display:none;position:fixed;inset:0;background:rgba(255,255,255,0.98);z-index:999;flex-direction:column;align-items:center;justify-content:center;gap:32px;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{font-family:'Syne',sans-serif;font-size:2rem;font-weight:700;text-decoration:none;color:var(--text-primary);transition:color .2s;}
+.mobile-menu a:hover{color:var(--primary);}
+.close-menu{position:absolute;top:24px;right:32px;background:none;border:none;font-size:2rem;cursor:pointer;color:var(--text-secondary);}
+
+/* HERO */
+#hero{min-height:100vh;display:flex;align-items:center;padding:120px 40px 80px;background:linear-gradient(135deg, #F8FAFC 0%, #EFF6FF 50%, #DBEAFE 100%);position:relative;overflow:hidden;}
+.hero-bg-shapes{position:absolute;inset:0;overflow:hidden;pointer-events:none;}
+.hero-shape{position:absolute;border-radius:50%;filter:blur(80px);opacity:.4;}
+.hero-shape-1{width:600px;height:600px;background:radial-gradient(circle,#60A5FA,transparent);top:-200px;right:-100px;animation:floatShape 8s ease-in-out infinite;}
+.hero-shape-2{width:400px;height:400px;background:radial-gradient(circle,#2563EB,transparent);bottom:-150px;left:-100px;animation:floatShape 10s ease-in-out infinite reverse;}
+.hero-shape-3{width:300px;height:300px;background:radial-gradient(circle,#93C5FD,transparent);top:50%;left:40%;animation:floatShape 7s ease-in-out infinite 2s;}
+@keyframes floatShape{0%,100%{transform:translate(0,0) scale(1);}50%{transform:translate(30px,-30px) scale(1.05);}}
+.hero-container{max-width:1200px;margin:0 auto;width:100%;display:grid;grid-template-columns:1fr 480px;gap:80px;align-items:center;position:relative;z-index:1;}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#EFF6FF;border:1px solid #BFDBFE;color:var(--primary);font-size:.82rem;font-weight:600;padding:8px 16px;border-radius:99px;margin-bottom:24px;letter-spacing:.04em;text-transform:uppercase;}
+.hero-badge-dot{width:8px;height:8px;background:var(--primary);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.5;transform:scale(1.3);}}
+.hero-title{font-size:clamp(2.8rem,5vw,4.2rem);font-weight:800;line-height:1.1;color:var(--text-primary);margin-bottom:8px;}
+.hero-title span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.hero-typing{font-size:1.2rem;font-weight:500;color:var(--primary);min-height:2rem;margin-bottom:16px;font-family:'Syne',sans-serif;}
+.cursor{display:inline-block;width:2px;height:1.2em;background:var(--primary);margin-left:2px;animation:blink .7s infinite;vertical-align:middle;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+.hero-description{font-size:1.05rem;color:var(--text-secondary);line-height:1.75;margin-bottom:32px;max-width:520px;}
+.hero-tagline{font-style:italic;color:var(--primary);font-weight:600;font-size:1rem;margin-bottom:32px;padding-left:16px;border-left:3px solid var(--primary);}
+.hero-buttons{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:var(--gradient);color:#fff;padding:14px 28px;border-radius:99px;text-decoration:none;font-weight:700;font-size:.95rem;transition:all .3s;box-shadow:0 8px 24px rgba(37,99,235,0.3);}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 16px 40px rgba(37,99,235,0.4);}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--primary);padding:14px 28px;border-radius:99px;text-decoration:none;font-weight:700;font-size:.95rem;border:2px solid var(--primary);transition:all .3s;}
+.btn-outline:hover{background:var(--primary);color:#fff;transform:translateY(-3px);}
+.hero-social{display:flex;gap:12px;}
+.social-icon{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#fff;border:1px solid var(--border);color:var(--text-secondary);text-decoration:none;transition:all .3s;box-shadow:var(--shadow-sm);}
+.social-icon:hover{background:var(--primary);color:#fff;border-color:var(--primary);transform:translateY(-3px);box-shadow:0 8px 20px rgba(37,99,235,0.3);}
+.hero-image-side{display:flex;flex-direction:column;align-items:center;gap:24px;}
+.hero-photo-wrapper{position:relative;}
+.hero-photo-ring{width:360px;height:360px;border-radius:50%;background:var(--gradient);padding:4px;box-shadow:0 20px 60px rgba(37,99,235,0.25);animation:floatPhoto 6s ease-in-out infinite;}
+@keyframes floatPhoto{0%,100%{transform:translateY(0);}50%{transform:translateY(-16px);}}
+.hero-photo{width:100%;height:100%;border-radius:50%;object-fit:cover;object-position:top center;border:4px solid #fff;}
+.hero-stat-chips{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.stat-chip{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 18px;text-align:center;box-shadow:var(--shadow-sm);}
+.stat-chip strong{display:block;font-family:'Syne',sans-serif;font-size:1.4rem;font-weight:800;color:var(--primary);}
+.stat-chip span{font-size:.78rem;color:var(--text-secondary);font-weight:500;}
+.floating-tech{position:absolute;display:flex;align-items:center;justify-content:center;background:#fff;border-radius:var(--radius-sm);padding:8px;box-shadow:var(--shadow-md);animation:floatTech 4s ease-in-out infinite;}
+.floating-tech img,.floating-tech i{font-size:1.4rem;}
+.ft1{top:10%;left:-40px;animation-delay:0s;}
+.ft2{top:30%;right:-35px;animation-delay:1s;}
+.ft3{bottom:20%;left:-40px;animation-delay:2s;}
+@keyframes floatTech{0%,100%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(-8px) rotate(3deg);}}
+
+/* SECTION LAYOUT */
+section{padding:100px 40px;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-label{display:inline-flex;align-items:center;gap:8px;background:var(--gradient-soft);color:var(--primary);font-size:.78rem;font-weight:700;padding:7px 16px;border-radius:99px;margin-bottom:16px;letter-spacing:.08em;text-transform:uppercase;}
+.section-title{font-size:clamp(2rem,4vw,3rem);font-weight:800;color:var(--text-primary);line-height:1.2;margin-bottom:12px;}
+.section-title span{background:var(--gradient);-webkit-background-clip:text;-webkit-text-fill-color:transparent;}
+.section-subtitle{font-size:1.05rem;color:var(--text-secondary);max-width:620px;line-height:1.7;}
+.section-header{margin-bottom:60px;}
+.section-divider{width:64px;height:4px;background:var(--gradient);border-radius:99px;margin:16px 0 0;}
+
+/* ABOUT */
+#about{background:var(--section-bg);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-img-block{position:relative;}
+.about-img-frame{border-radius:24px;overflow:hidden;box-shadow:var(--shadow-lg);}
+.about-img-frame img{width:100%;height:500px;object-fit:cover;object-position:top center;display:block;}
+.about-exp-badge{position:absolute;bottom:-24px;right:-24px;background:var(--gradient);color:#fff;border-radius:var(--radius);padding:24px;text-align:center;box-shadow:0 20px 40px rgba(37,99,235,0.3);}
+.about-exp-badge strong{display:block;font-family:'Syne',sans-serif;font-size:2.5rem;font-weight:800;}
+.about-exp-badge span{font-size:.85rem;font-weight:600;opacity:.9;}
+.about-content{}
+.about-text{font-size:1rem;color:var(--text-secondary);line-height:1.85;margin-bottom:20px;}
+.about-highlights{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:32px 0;}
+.highlight-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;box-shadow:var(--shadow-sm);transition:all .3s;}
+.highlight-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md);transform:translateY(-4px);}
+.highlight-icon{width:40px;height:40px;border-radius:10px;background:var(--gradient-soft);display:flex;align-items:center;justify-content:center;color:var(--primary);font-size:1.1rem;margin-bottom:10px;}
+.highlight-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.95rem;margin-bottom:4px;}
+.highlight-desc{font-size:.82rem;color:var(--text-secondary);}
+.about-details{display:flex;flex-direction:column;gap:10px;}
+.detail-row{display:flex;align-items:center;gap:12px;font-size:.9rem;}
+.detail-row i{color:var(--primary);width:18px;}
+.detail-row strong{color:var(--text-primary);}
+.detail-row span{color:var(--text-secondary);}
+
+/* SKILLS */
+#skills{background:#fff;}
+.skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.skill-card{background:var(--section-bg);border:1px solid var(--border);border-radius:var(--radius);padding:24px;transition:all .3s;}
+.skill-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md);transform:translateY(-4px);}
+.skill-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;}
+.skill-name{font-weight:700;font-size:.95rem;color:var(--text-primary);}
+.skill-pct{font-family:'Syne',sans-serif;font-weight:800;font-size:1rem;color:var(--primary);}
+.skill-bar{height:6px;background:var(--border);border-radius:99px;overflow:hidden;}
+.skill-fill{height:100%;background:var(--gradient);border-radius:99px;width:0;transition:width 1.4s cubic-bezier(.4,0,.2,1);}
+.skill-tag{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:.78rem;color:var(--text-secondary);}
+.skill-tag i{color:var(--primary);}
+
+/* SERVICES */
+#services{background:var(--section-bg);}
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.service-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:all .35s;position:relative;overflow:hidden;}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gradient);transform:scaleX(0);transform-origin:left;transition:transform .35s;}
+.service-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-8px);}
+.service-card:hover::before{transform:scaleX(1);}
+.service-icon{width:56px;height:56px;border-radius:16px;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.4rem;margin-bottom:20px;}
+.service-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:10px;}
+.service-desc{font-size:.9rem;color:var(--text-secondary);line-height:1.7;}
+
+/* PROJECTS */
+#projects{background:#fff;}
+.filter-tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px;}
+.filter-tab{background:var(--section-bg);border:1px solid var(--border);color:var(--text-secondary);padding:9px 20px;border-radius:99px;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .25s;border:none;}
+.filter-tab.active,.filter-tab:hover{background:var(--gradient);color:#fff;box-shadow:0 4px 16px rgba(37,99,235,0.3);}
+.projects-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.project-card{background:var(--section-bg);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;transition:all .3s;display:flex;flex-direction:column;}
+.project-card:hover{box-shadow:var(--shadow-lg);transform:translateY(-8px);}
+.project-img{height:180px;background:linear-gradient(135deg,#2563EB,#60A5FA);display:flex;align-items:center;justify-content:center;color:#fff;font-size:3rem;position:relative;overflow:hidden;}
+.project-img::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(37,99,235,.8),rgba(96,165,250,.8));}
+.project-img i{position:relative;z-index:1;}
+.project-body{padding:20px;flex:1;display:flex;flex-direction:column;}
+.project-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;}
+.project-tag{background:#fff;border:1px solid var(--border);color:var(--primary);font-size:.72rem;font-weight:600;padding:4px 10px;border-radius:99px;}
+.project-title{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:8px;}
+.project-desc{font-size:.85rem;color:var(--text-secondary);line-height:1.6;flex:1;}
+.project-links{display:flex;gap:8px;margin-top:16px;}
+.project-link{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:9px;border-radius:var(--radius-sm);font-size:.8rem;font-weight:700;text-decoration:none;transition:all .25s;}
+.project-link.github{background:#fff;border:1px solid var(--border);color:var(--text-primary);}
+.project-link.github:hover{background:var(--text-primary);color:#fff;}
+.project-link.demo{background:var(--gradient);color:#fff;}
+.project-link.demo:hover{box-shadow:0 4px 16px rgba(37,99,235,0.3);}
+
+/* EXPERIENCE */
+#experience{background:var(--section-bg);}
+.timeline{position:relative;padding-left:40px;}
+.timeline::before{content:'';position:absolute;left:16px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--primary),var(--accent));}
+.timeline-item{position:relative;margin-bottom:48px;}
+.timeline-dot{position:absolute;left:-32px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--gradient);border:3px solid #fff;box-shadow:0 0 0 3px var(--primary);}
+.timeline-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow-sm);transition:all .3s;}
+.timeline-card:hover{box-shadow:var(--shadow-md);transform:translateX(8px);}
+.timeline-period{font-size:.78rem;font-weight:700;color:var(--primary);letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;}
+.timeline-role{font-family:'Syne',sans-serif;font-weight:700;font-size:1.1rem;margin-bottom:4px;}
+.timeline-company{font-size:.9rem;color:var(--text-secondary);margin-bottom:12px;}
+.timeline-desc{font-size:.88rem;color:var(--text-secondary);line-height:1.65;}
+
+/* ACHIEVEMENTS */
+#achievements{background:#fff;}
+.achievements-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;}
+.achievement-card{background:var(--section-bg);border:1px solid var(--border);border-radius:var(--radius);padding:22px;text-align:center;transition:all .3s;}
+.achievement-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md);transform:translateY(-4px);}
+.achievement-icon{font-size:2rem;margin-bottom:12px;}
+.achievement-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.88rem;color:var(--text-primary);line-height:1.4;}
+
+/* CERTIFICATIONS */
+#certifications{background:var(--section-bg);}
+.certs-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;}
+.cert-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius-sm);padding:18px 22px;display:flex;align-items:center;gap:16px;transition:all .3s;}
+.cert-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md);transform:translateX(6px);}
+.cert-icon{width:44px;height:44px;border-radius:12px;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;flex-shrink:0;}
+.cert-name{font-weight:600;font-size:.9rem;color:var(--text-primary);}
+.cert-badge{font-size:.72rem;color:var(--primary);font-weight:700;background:#EFF6FF;padding:3px 8px;border-radius:99px;display:inline-block;margin-top:4px;}
+
+/* EDUCATION */
+#education{background:#fff;}
+.edu-timeline{display:flex;flex-direction:column;gap:24px;}
+.edu-card{display:flex;gap:24px;padding:28px;background:var(--section-bg);border:1px solid var(--border);border-radius:var(--radius);transition:all .3s;}
+.edu-card:hover{border-color:var(--accent);box-shadow:var(--shadow-md);}
+.edu-icon{width:52px;height:52px;border-radius:var(--radius-sm);background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.3rem;flex-shrink:0;}
+.edu-body{}
+.edu-period{font-size:.78rem;font-weight:700;color:var(--primary);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.edu-degree{font-family:'Syne',sans-serif;font-weight:700;font-size:1rem;margin-bottom:2px;}
+.edu-school{font-size:.88rem;color:var(--text-secondary);}
+.edu-current{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:.78rem;font-weight:700;color:var(--primary);background:#EFF6FF;padding:4px 12px;border-radius:99px;}
+
+/* STATS */
+#stats{background:var(--gradient);padding:80px 40px;}
+.stats-inner{max-width:900px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;text-align:center;}
+.stat-item{color:#fff;}
+.stat-number{font-family:'Syne',sans-serif;font-size:2.8rem;font-weight:800;display:block;margin-bottom:4px;}
+.stat-label{font-size:.85rem;font-weight:500;opacity:.85;}
+
+/* TESTIMONIALS */
+#testimonials{background:var(--section-bg);}
+.testimonials-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+.testimonial-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:32px;box-shadow:var(--shadow-sm);transition:all .3s;}
+.testimonial-card:hover{box-shadow:var(--shadow-md);transform:translateY(-4px);}
+.testimonial-quote{font-size:2.5rem;color:var(--primary);line-height:1;margin-bottom:16px;font-family:Georgia,serif;}
+.testimonial-text{font-size:.95rem;color:var(--text-secondary);line-height:1.75;font-style:italic;margin-bottom:24px;}
+.testimonial-author{display:flex;align-items:center;gap:14px;}
+.testimonial-avatar{width:48px;height:48px;border-radius:50%;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Syne',sans-serif;font-weight:800;font-size:1.1rem;}
+.testimonial-name{font-weight:700;font-size:.9rem;}
+.testimonial-role{font-size:.8rem;color:var(--text-secondary);}
+.testimonial-stars{color:#FBBF24;font-size:.85rem;margin-top:4px;}
+
+/* CONTACT */
+#contact{background:#fff;}
+.contact-grid{display:grid;grid-template-columns:1fr 1.3fr;gap:60px;}
+.contact-cards{display:flex;flex-direction:column;gap:16px;}
+.contact-card{display:flex;align-items:center;gap:16px;background:var(--section-bg);border:1px solid var(--border);border-radius:var(--radius-sm);padding:20px;transition:all .3s;}
+.contact-card:hover{border-color:var(--primary);box-shadow:var(--shadow-md);}
+.contact-card-icon{width:48px;height:48px;border-radius:12px;background:var(--gradient);display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.1rem;flex-shrink:0;}
+.contact-card-label{font-size:.78rem;font-weight:700;color:var(--text-secondary);text-transform:uppercase;letter-spacing:.08em;margin-bottom:2px;}
+.contact-card-value{font-weight:600;color:var(--text-primary);font-size:.9rem;}
+.contact-social{display:flex;gap:10px;margin-top:8px;}
+.contact-social a{width:40px;height:40px;border-radius:50%;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;color:var(--text-secondary);text-decoration:none;transition:all .3s;}
+.contact-social a:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.contact-form{background:var(--section-bg);border:1px solid var(--border);border-radius:var(--radius);padding:40px;}
+.form-group{margin-bottom:20px;}
+.form-label{display:block;font-size:.85rem;font-weight:700;color:var(--text-primary);margin-bottom:8px;}
+.form-control{width:100%;padding:13px 18px;border:1.5px solid var(--border);border-radius:var(--radius-sm);font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text-primary);background:#fff;transition:border-color .3s;}
+.form-control:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(37,99,235,0.1);}
+.form-control::placeholder{color:var(--text-secondary);}
+textarea.form-control{resize:vertical;min-height:140px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-submit{width:100%;background:var(--gradient);color:#fff;border:none;padding:15px;border-radius:99px;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:700;cursor:pointer;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:10px;}
+.form-submit:hover{box-shadow:0 8px 24px rgba(37,99,235,0.35);transform:translateY(-2px);}
+.form-success{display:none;text-align:center;padding:20px;background:#F0FDF4;border:1px solid #86EFAC;border-radius:var(--radius-sm);color:#166534;font-weight:600;}
+
+/* MAP PLACEHOLDER */
+.map-placeholder{background:var(--gradient-soft);border:1px solid var(--border);border-radius:var(--radius-sm);height:180px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;margin-top:16px;color:var(--text-secondary);}
+.map-placeholder i{font-size:2rem;color:var(--primary);}
+.map-placeholder span{font-size:.9rem;font-weight:500;}
+
+/* FOOTER */
+footer{background:#0F172A;color:#94A3B8;padding:64px 40px 32px;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:48px;margin-bottom:48px;}
+.footer-brand p{font-size:.88rem;line-height:1.7;margin-top:12px;max-width:300px;}
+.footer-logo{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:#fff;}
+.footer-heading{font-family:'Syne',sans-serif;font-weight:700;color:#fff;margin-bottom:16px;font-size:.95rem;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{color:#94A3B8;text-decoration:none;font-size:.88rem;transition:color .2s;}
+.footer-links a:hover{color:#60A5FA;}
+.footer-social{display:flex;gap:10px;margin-top:12px;}
+.footer-social a{width:38px;height:38px;border-radius:50%;border:1px solid #334155;display:flex;align-items:center;justify-content:center;color:#94A3B8;text-decoration:none;transition:all .3s;}
+.footer-social a:hover{background:var(--primary);color:#fff;border-color:var(--primary);}
+.footer-bottom{border-top:1px solid #1E293B;padding-top:24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:.82rem;}
+.footer-bottom a{color:#60A5FA;text-decoration:none;}
+
+/* SCROLL TOP */
+#scrollTop{position:fixed;bottom:32px;right:32px;width:48px;height:48px;border-radius:50%;background:var(--gradient);color:#fff;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1.1rem;box-shadow:0 8px 24px rgba(37,99,235,0.3);transform:translateY(80px);opacity:0;transition:all .4s;z-index:999;}
+#scrollTop.visible{transform:translateY(0);opacity:1;}
+#scrollTop:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(37,99,235,0.4);}
+
+/* REVEAL ANIMATIONS */
+.reveal{opacity:0;transform:translateY(40px);transition:all .7s cubic-bezier(.4,0,.2,1);}
+.reveal.visible{opacity:1;transform:translateY(0);}
+.reveal-left{opacity:0;transform:translateX(-50px);transition:all .7s cubic-bezier(.4,0,.2,1);}
+.reveal-left.visible{opacity:1;transform:translateX(0);}
+.reveal-right{opacity:0;transform:translateX(50px);transition:all .7s cubic-bezier(.4,0,.2,1);}
+.reveal-right.visible{opacity:1;transform:translateX(0);}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+  .skills-grid{grid-template-columns:repeat(2,1fr);}
+  .services-grid{grid-template-columns:repeat(2,1fr);}
+  .projects-grid{grid-template-columns:repeat(2,1fr);}
+  .achievements-grid{grid-template-columns:repeat(3,1fr);}
+  .stats-inner{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:900px){
+  nav{padding:16px 24px;}
+  .nav-links,.nav-cta{display:none;}
+  .hamburger{display:flex;}
+  section{padding:80px 24px;}
+  #hero{padding:100px 24px 60px;}
+  .hero-container{grid-template-columns:1fr;gap:48px;text-align:center;}
+  .hero-image-side{order:-1;}
+  .hero-photo-ring{width:260px;height:260px;}
+  .hero-buttons{justify-content:center;}
+  .hero-social{justify-content:center;}
+  .hero-tagline{text-align:left;}
+  .about-grid{grid-template-columns:1fr;}
+  .about-img-frame{display:none;}
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;}
+}
+@media(max-width:640px){
+  .skills-grid{grid-template-columns:1fr;}
+  .services-grid{grid-template-columns:1fr;}
+  .projects-grid{grid-template-columns:1fr;}
+  .achievements-grid{grid-template-columns:repeat(2,1fr);}
+  .stats-inner{grid-template-columns:repeat(2,1fr);}
+  .certs-grid{grid-template-columns:1fr;}
+  .testimonials-grid{grid-template-columns:1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">JL</div>
+  <div class="loader-bar"><div class="loader-fill"></div></div>
+</div>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">Joelrey Luma</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Awards</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Hire Me</a>
+  <button class="hamburger" id="menuBtn" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" id="closeMenu">×</button>
+  <a href="#about" onclick="closeMobile()">About</a>
+  <a href="#skills" onclick="closeMobile()">Skills</a>
+  <a href="#projects" onclick="closeMobile()">Projects</a>
+  <a href="#experience" onclick="closeMobile()">Experience</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-shapes">
+    <div class="hero-shape hero-shape-1"></div>
+    <div class="hero-shape hero-shape-2"></div>
+    <div class="hero-shape hero-shape-3"></div>
+  </div>
+  <div class="hero-container">
+    <div class="hero-content">
+      <div class="hero-badge"><div class="hero-badge-dot"></div> Available for Opportunities</div>
+      <h1 class="hero-title">Hi, I'm <span>Joelrey Luma</span></h1>
+      <div class="hero-typing" id="typingEl"><span class="cursor"></span></div>
+      <div class="hero-tagline">"Transforming Ideas Into Digital Solutions Through Code and Creativity."</div>
+      <p class="hero-description">A passionate BSIT student at Davao del Norte State College, dedicated to building elegant, high-performance web applications that make a real-world difference. From front-end finesse to back-end architecture — I do it all.</p>
+      <div class="hero-buttons">
+        <a href="#contact" class="btn-primary"><i class="fas fa-envelope"></i> Contact Me</a>
+        <a href="#" class="btn-outline" onclick="alert('CV download coming soon!')"><i class="fas fa-download"></i> Download CV</a>
+      </div>
+      <div class="hero-social">
+        <a href="https://facebook.com/joelreyluma" target="_blank" class="social-icon" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://github.com/joelreyluma" target="_blank" class="social-icon" title="GitHub"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/joelreyluma" target="_blank" class="social-icon" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="mailto:joelreyluma@gmail.com" class="social-icon" title="Email"><i class="fas fa-envelope"></i></a>
+        <a href="tel:09948155495" class="social-icon" title="Phone"><i class="fas fa-phone"></i></a>
+      </div>
+    </div>
+    <div class="hero-image-side">
+      <div class="hero-photo-wrapper">
+        <div class="hero-photo-ring">
+          <img class="hero-photo" src="loma.jpg" alt="Joelrey Luma">
+        </div>
+        <div class="floating-tech ft1"><i class="fab fa-laravel" style="color:#FF2D20;"></i></div>
+        <div class="floating-tech ft2"><i class="fab fa-php" style="color:#777BB4;"></i></div>
+        <div class="floating-tech ft3"><i class="fas fa-database" style="color:#2563EB;"></i></div>
+      </div>
+      <div class="hero-stat-chips">
+        <div class="stat-chip"><strong>50+</strong><span>Projects</span></div>
+        <div class="stat-chip"><strong>25+</strong><span>Clients</span></div>
+        <div class="stat-chip"><strong>15+</strong><span>Certificates</span></div>
+        <div class="stat-chip"><strong>12+</strong><span>Technologies</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-img-block reveal-left">
+        <div class="about-img-frame">
+          <img src="loma.jpg" alt="Joelrey Luma">
+        </div>
+
+        <div class="about-exp-badge">
+          <strong>2+</strong>
+          <span>Years of<br>Coding</span>
+        </div>
+      </div>
+      <div class="about-content reveal-right">
+        <div class="section-label"><i class="fas fa-user"></i> About Me</div>
+        <h2 class="section-title">Passionate Developer &<br><span>IT Innovator</span></h2>
+        <div class="section-divider"></div>
+        <br>
+        <p class="about-text">I'm Joelrey Luma, a second-year Bachelor of Science in Information Technology student at <strong>Davao del Norte State College</strong>, Section BSIT 2D. My journey in technology began long before university — driven by a deep curiosity for how digital systems work and how they can solve everyday problems.</p>
+        <p class="about-text">I specialize in full-stack web development, with a strong foundation in front-end technologies like HTML, CSS, JavaScript, and Bootstrap, complemented by robust back-end skills in PHP, Laravel, and MySQL database management. I believe that great software is built at the intersection of technical precision and creative thinking.</p>
+        <p class="about-text">My goal is to become a world-class software engineer who builds impactful, scalable applications. I'm committed to continuous learning, collaborative teamwork, and delivering solutions that create real value for people and businesses.</p>
+        <div class="about-highlights">
+          <div class="highlight-card">
+            <div class="highlight-icon"><i class="fas fa-code"></i></div>
+            <div class="highlight-title">Clean Code</div>
+            <div class="highlight-desc">Writing maintainable, readable, and efficient code.</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon"><i class="fas fa-lightbulb"></i></div>
+            <div class="highlight-title">Problem Solver</div>
+            <div class="highlight-desc">Analytical approach to complex technical challenges.</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon"><i class="fas fa-graduation-cap"></i></div>
+            <div class="highlight-title">Lifelong Learner</div>
+            <div class="highlight-desc">Always exploring new technologies and frameworks.</div>
+          </div>
+          <div class="highlight-card">
+            <div class="highlight-icon"><i class="fas fa-users"></i></div>
+            <div class="highlight-title">Team Player</div>
+            <div class="highlight-desc">Collaborative spirit and strong communication skills.</div>
+          </div>
+        </div>
+        <div class="about-details">
+          <div class="detail-row"><i class="fas fa-user-graduate"></i><strong>Course:</strong><span>BSIT – Davao del Norte State College</span></div>
+          <div class="detail-row"><i class="fas fa-layer-group"></i><strong>Section:</strong><span>BSIT 2D – 2nd Year</span></div>
+          <div class="detail-row"><i class="fas fa-map-marker-alt"></i><strong>Location:</strong><span>Panabo City, Davao del Norte, Philippines</span></div>
+          <div class="detail-row"><i class="fas fa-envelope"></i><strong>Email:</strong><span>joelreyluma@gmail.com</span></div>
+          <div class="detail-row"><i class="fas fa-phone"></i><strong>Phone:</strong><span>+63 994 815 5495</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><i class="fas fa-tools"></i> Skills</div>
+      <h2 class="section-title">Technical <span>Expertise</span></h2>
+      <p class="section-subtitle">A comprehensive set of skills built through hands-on projects, academic coursework, and continuous self-improvement.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal" data-percent="95">
+        <div class="skill-header"><span class="skill-name"><i class="fab fa-html5" style="color:#E34F26;margin-right:8px;"></i>HTML5</span><span class="skill-pct">95%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:95%"></div></div>
+        <div class="skill-tag"><i class="fas fa-check-circle"></i>Advanced</div>
+      </div>
+      <div class="skill-card reveal" data-percent="92">
+        <div class="skill-header"><span class="skill-name"><i class="fab fa-css3-alt" style="color:#2965F1;margin-right:8px;"></i>CSS3</span><span class="skill-pct">92%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:92%"></div></div>
+        <div class="skill-tag"><i class="fas fa-check-circle"></i>Advanced</div>
+      </div>
+      <div class="skill-card reveal" data-percent="88">
+        <div class="skill-header"><span class="skill-name"><i class="fab fa-js" style="color:#F7DF1E;margin-right:8px;"></i>JavaScript</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div>
+        <div class="skill-tag"><i class="fas fa-check-circle"></i>Proficient</div>
+      </div>
+      <div class="skill-card reveal" data-percent="94">
+        <div class="skill-header"><span class="skill-name"><i class="fab fa-bootstrap" style="color:#7952B3;margin-right:8px;"></i>Bootstrap</span><span class="skill-pct">94%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:94%"></div></div>
+        <div class="skill-tag"><i class="fas fa-check-circle"></i>Advanced</div>
+      </div>
+      <div class="skill-card reveal" data-percent="87">
+        <div class="skill-header"><span class="skill-name"><i class="fab fa-php" style="color:#777BB4;margin-right:8px;"></i>PHP</span><span class="skill-pct">87%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:87%"></div></div>
+        <div class="skill-tag"><i class="fas fa-check-circle"></i>Proficient</div>
+      </div>
+      <div class="skill-card reveal" data-percent="85">
+        <div class="skill-header"><span class="skill-name"><i class="fab fa-laravel" style="color:#FF2D20;margin-right:8px;"></i>Laravel</span><span class="skill-pct">85%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:85%"></div></div>
+        <div class="skill-tag"><i class="fas fa-check-circle"></i>Proficient</div>
+      </div>
+      <div class="skill-card reveal" data-percent="90">
+        <div class="skill-header"><span class="skill-name"><i class="fas fa-database" style="color:#00758F;margin-right:8px;"></i>MySQL</span><span class="skill-pct">90%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:90%"></div></div>
+        <div class="skill-tag"><i class="fas fa-check-circle"></i>Advanced</div>
+      </div>
+      <div class="skill-card reveal" data-percent="91">
+        <div class="skill-header"><span class="skill-name"><i class="fab fa-git-alt" style="color:#F05032;margin-right:8px;"></i>Git & GitHub</span><span class="skill-pct">91%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:91%"></div></div>
+        <div class="skill-tag"><i class="fas fa-check-circle"></i>Advanced</div>
+      </div>
+      <div class="skill-card reveal" data-percent="93">
+        <div class="skill-header"><span class="skill-name"><i class="fas fa-mobile-alt" style="color:#2563EB;margin-right:8px;"></i>Responsive Design</span><span class="skill-pct">93%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:93%"></div></div>
+        <div class="skill-tag"><i class="fas fa-check-circle"></i>Advanced</div>
+      </div>
+      <div class="skill-card reveal" data-percent="82">
+        <div class="skill-header"><span class="skill-name"><i class="fas fa-paint-brush" style="color:#EC4899;margin-right:8px;"></i>UI/UX Design</span><span class="skill-pct">82%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:82%"></div></div>
+        <div class="skill-tag"><i class="fas fa-check-circle"></i>Intermediate</div>
+      </div>
+      <div class="skill-card reveal" data-percent="89">
+        <div class="skill-header"><span class="skill-name"><i class="fas fa-puzzle-piece" style="color:#10B981;margin-right:8px;"></i>Problem Solving</span><span class="skill-pct">89%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:89%"></div></div>
+        <div class="skill-tag"><i class="fas fa-check-circle"></i>Proficient</div>
+      </div>
+      <div class="skill-card reveal" data-percent="88">
+        <div class="skill-header"><span class="skill-name"><i class="fas fa-server" style="color:#6366F1;margin-right:8px;"></i>Database Management</span><span class="skill-pct">88%</span></div>
+        <div class="skill-bar"><div class="skill-fill" style="--w:88%"></div></div>
+        <div class="skill-tag"><i class="fas fa-check-circle"></i>Proficient</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><i class="fas fa-concierge-bell"></i> Services</div>
+      <h2 class="section-title">What I <span>Offer</span></h2>
+      <p class="section-subtitle">From concept to deployment, I provide end-to-end digital solutions tailored to your unique needs.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-globe"></i></div>
+        <div class="service-title">Web Development</div>
+        <div class="service-desc">Full-cycle web application development from requirements gathering to deployment. I build scalable, secure, and high-performance web solutions using modern technology stacks.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
+        <div class="service-title">Front-End Development</div>
+        <div class="service-desc">Crafting pixel-perfect, responsive user interfaces with HTML5, CSS3, JavaScript, and Bootstrap. Focused on delivering smooth, intuitive user experiences across all devices.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-server"></i></div>
+        <div class="service-title">Back-End Development</div>
+        <div class="service-desc">Building robust server-side applications with PHP and Laravel. API development, business logic implementation, authentication systems, and server management.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-database"></i></div>
+        <div class="service-title">Database Design</div>
+        <div class="service-desc">Designing efficient, normalized database schemas with MySQL. Query optimization, data migration, indexing strategies, and ensuring data integrity across all applications.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+        <div class="service-title">UI/UX Design</div>
+        <div class="service-desc">Creating wireframes, prototypes, and user-centered interface designs that are both visually appealing and functionally intuitive. Transforming user needs into digital experiences.</div>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon"><i class="fas fa-headset"></i></div>
+        <div class="service-title">Technical Support</div>
+        <div class="service-desc">Providing ongoing technical assistance, bug fixes, system maintenance, and performance optimization. Ensuring your digital systems run smoothly and efficiently at all times.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><i class="fas fa-folder-open"></i> Portfolio</div>
+      <h2 class="section-title">Featured <span>Projects</span></h2>
+      <p class="section-subtitle">A curated selection of projects that demonstrate my skills, creativity, and commitment to building impactful software solutions.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="filter-tabs">
+      <button class="filter-tab active" onclick="filterProjects('all',this)">All Projects</button>
+      <button class="filter-tab" onclick="filterProjects('laravel',this)">Laravel</button>
+      <button class="filter-tab" onclick="filterProjects('php',this)">PHP</button>
+      <button class="filter-tab" onclick="filterProjects('js',this)">JavaScript</button>
+    </div>
+    <div class="projects-grid" id="projectsGrid">
+      <div class="project-card reveal" data-cat="laravel php">
+        <div class="project-img"><i class="fas fa-user-graduate"></i></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">Laravel</span><span class="project-tag">PHP</span><span class="project-tag">MySQL</span></div>
+          <div class="project-title">Student Management System</div>
+          <div class="project-desc">A comprehensive system for managing student records, enrollment, grades, and academic performance tracking with role-based access control.</div>
+          <div class="project-links">
+            <a href="https://github.com/joelreyluma" target="_blank" class="project-link github"><i class="fab fa-github"></i>GitHub</a>
+            <a href="#" class="project-link demo"><i class="fas fa-external-link-alt"></i>Live Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="php">
+        <div class="project-img" style="background:linear-gradient(135deg,#10B981,#059669)"><i class="fas fa-clock"></i></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">PHP</span><span class="project-tag">Bootstrap</span><span class="project-tag">MySQL</span></div>
+          <div class="project-title">Smart Attendance Tracker</div>
+          <div class="project-desc">Automated attendance monitoring system with QR code scanning, real-time reporting, and parent notification features for academic institutions.</div>
+          <div class="project-links">
+            <a href="https://github.com/joelreyluma" target="_blank" class="project-link github"><i class="fab fa-github"></i>GitHub</a>
+            <a href="#" class="project-link demo"><i class="fas fa-external-link-alt"></i>Live Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="laravel js">
+        <div class="project-img" style="background:linear-gradient(135deg,#F59E0B,#D97706)"><i class="fas fa-shopping-cart"></i></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">Laravel</span><span class="project-tag">JavaScript</span><span class="project-tag">MySQL</span></div>
+          <div class="project-title">E-Commerce Marketplace</div>
+          <div class="project-desc">Full-featured online marketplace with product listings, shopping cart, secure checkout, payment integration, and vendor management dashboard.</div>
+          <div class="project-links">
+            <a href="https://github.com/joelreyluma" target="_blank" class="project-link github"><i class="fab fa-github"></i>GitHub</a>
+            <a href="#" class="project-link demo"><i class="fas fa-external-link-alt"></i>Live Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="js">
+        <div class="project-img" style="background:linear-gradient(135deg,#8B5CF6,#6D28D9)"><i class="fas fa-book-open"></i></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">HTML</span><span class="project-tag">CSS</span><span class="project-tag">JavaScript</span></div>
+          <div class="project-title">Online Learning Portal</div>
+          <div class="project-desc">Interactive e-learning platform with course management, video lessons, quizzes, progress tracking, and certificate generation for students.</div>
+          <div class="project-links">
+            <a href="https://github.com/joelreyluma" target="_blank" class="project-link github"><i class="fab fa-github"></i>GitHub</a>
+            <a href="#" class="project-link demo"><i class="fas fa-external-link-alt"></i>Live Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="php">
+        <div class="project-img" style="background:linear-gradient(135deg,#EC4899,#BE185D)"><i class="fas fa-boxes"></i></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">PHP</span><span class="project-tag">Bootstrap</span><span class="project-tag">MySQL</span></div>
+          <div class="project-title">Inventory Management System</div>
+          <div class="project-desc">Comprehensive inventory tracking solution with stock management, automated alerts, purchase orders, supplier management, and detailed analytics.</div>
+          <div class="project-links">
+            <a href="https://github.com/joelreyluma" target="_blank" class="project-link github"><i class="fab fa-github"></i>GitHub</a>
+            <a href="#" class="project-link demo"><i class="fas fa-external-link-alt"></i>Live Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="php">
+        <div class="project-img" style="background:linear-gradient(135deg,#EF4444,#B91C1C)"><i class="fas fa-utensils"></i></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">PHP</span><span class="project-tag">Bootstrap</span></div>
+          <div class="project-title">Restaurant Ordering System</div>
+          <div class="project-desc">Digital menu and ordering system for restaurants with table management, kitchen order display, bill generation, and customer satisfaction tracking.</div>
+          <div class="project-links">
+            <a href="https://github.com/joelreyluma" target="_blank" class="project-link github"><i class="fab fa-github"></i>GitHub</a>
+            <a href="#" class="project-link demo"><i class="fas fa-external-link-alt"></i>Live Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="laravel">
+        <div class="project-img" style="background:linear-gradient(135deg,#14B8A6,#0F766E)"><i class="fas fa-calendar-alt"></i></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">Laravel</span><span class="project-tag">MySQL</span></div>
+          <div class="project-title">School Event Management</div>
+          <div class="project-desc">Platform for organizing and managing school events, with registration, ticketing, attendee management, notifications, and post-event reporting.</div>
+          <div class="project-links">
+            <a href="https://github.com/joelreyluma" target="_blank" class="project-link github"><i class="fab fa-github"></i>GitHub</a>
+            <a href="#" class="project-link demo"><i class="fas fa-external-link-alt"></i>Live Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="js">
+        <div class="project-img" style="background:linear-gradient(135deg,#06B6D4,#0891B2)"><i class="fas fa-wallet"></i></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">JavaScript</span><span class="project-tag">Bootstrap</span></div>
+          <div class="project-title">Personal Finance Tracker</div>
+          <div class="project-desc">Smart budgeting application with expense categorization, income tracking, visual charts, savings goals, and monthly financial summary reports.</div>
+          <div class="project-links">
+            <a href="https://github.com/joelreyluma" target="_blank" class="project-link github"><i class="fab fa-github"></i>GitHub</a>
+            <a href="#" class="project-link demo"><i class="fas fa-external-link-alt"></i>Live Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="php">
+        <div class="project-img" style="background:linear-gradient(135deg,#64748B,#475569)"><i class="fas fa-landmark"></i></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">PHP</span><span class="project-tag">MySQL</span></div>
+          <div class="project-title">Barangay Information System</div>
+          <div class="project-desc">Comprehensive community information management system with resident records, document processing, incident reports, and barangay clearance generation.</div>
+          <div class="project-links">
+            <a href="https://github.com/joelreyluma" target="_blank" class="project-link github"><i class="fab fa-github"></i>GitHub</a>
+            <a href="#" class="project-link demo"><i class="fas fa-external-link-alt"></i>Live Demo</a>
+          </div>
+        </div>
+      </div>
+      <div class="project-card reveal" data-cat="laravel">
+        <div class="project-img" style="background:linear-gradient(135deg,#7C3AED,#5B21B6)"><i class="fas fa-calendar-check"></i></div>
+        <div class="project-body">
+          <div class="project-tags"><span class="project-tag">Laravel</span><span class="project-tag">Bootstrap</span></div>
+          <div class="project-title">Online Appointment Scheduler</div>
+          <div class="project-desc">Intelligent appointment booking platform with calendar integration, automated reminders, multi-user scheduling, and analytics for service providers.</div>
+          <div class="project-links">
+            <a href="https://github.com/joelreyluma" target="_blank" class="project-link github"><i class="fab fa-github"></i>GitHub</a>
+            <a href="#" class="project-link demo"><i class="fas fa-external-link-alt"></i>Live Demo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><i class="fas fa-briefcase"></i> Experience</div>
+      <h2 class="section-title">Professional <span>Journey</span></h2>
+      <p class="section-subtitle">My professional experiences that shaped my technical skills and professional character.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-period">2025 – Present</div>
+          <div class="timeline-role">Junior Web Developer Intern</div>
+          <div class="timeline-company"><i class="fas fa-building" style="margin-right:8px;color:var(--primary);"></i>TechNova Solutions</div>
+          <div class="timeline-desc">Working on real-world web projects using Laravel and PHP. Collaborating with senior developers to build scalable applications, conducting code reviews, and implementing new features based on client requirements. Gained hands-on experience in agile development workflows.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-period">2024 – 2025</div>
+          <div class="timeline-role">Front-End Developer Volunteer</div>
+          <div class="timeline-company"><i class="fas fa-heart" style="margin-right:8px;color:var(--primary);"></i>Digital Youth Community</div>
+          <div class="timeline-desc">Contributed to community-focused web development initiatives. Built responsive websites and landing pages for local organizations, mentored beginner developers, and organized coding workshops for youth interested in technology careers.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-period">2023 – Present</div>
+          <div class="timeline-role">Freelance Web Designer</div>
+          <div class="timeline-company"><i class="fas fa-laptop" style="margin-right:8px;color:var(--primary);"></i>Remote Projects</div>
+          <div class="timeline-desc">Designing and developing custom websites for small businesses and individuals. Completed 25+ client projects ranging from portfolio sites to e-commerce platforms. Managing client communications, project timelines, and delivering high-quality, pixel-perfect designs.</div>
+        </div>
+      </div>
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card">
+          <div class="timeline-period">2024 – Present</div>
+          <div class="timeline-role">Technical Support Assistant</div>
+          <div class="timeline-company"><i class="fas fa-university" style="margin-right:8px;color:var(--primary);"></i>Campus Technology Services</div>
+          <div class="timeline-desc">Providing technical assistance to faculty and students at Davao del Norte State College. Troubleshooting hardware and software issues, maintaining computer lab systems, installing and configuring software, and documenting support tickets for resolution tracking.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><i class="fas fa-trophy"></i> Achievements</div>
+      <h2 class="section-title">Awards & <span>Recognition</span></h2>
+      <p class="section-subtitle">Milestones and recognitions that reflect dedication, hard work, and excellence in academics and technology.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="achievements-grid">
+      <div class="achievement-card reveal"><div class="achievement-icon">🏆</div><div class="achievement-title">Dean's Lister 2024</div></div>
+      <div class="achievement-card reveal"><div class="achievement-icon">🎖️</div><div class="achievement-title">Academic Excellence Award</div></div>
+      <div class="achievement-card reveal"><div class="achievement-icon">🥇</div><div class="achievement-title">Best Web Design Project</div></div>
+      <div class="achievement-card reveal"><div class="achievement-icon">⭐</div><div class="achievement-title">Outstanding IT Student</div></div>
+      <div class="achievement-card reveal"><div class="achievement-icon">🏅</div><div class="achievement-title">Coding Competition Finalist</div></div>
+      <div class="achievement-card reveal"><div class="achievement-icon">💻</div><div class="achievement-title">Hackathon Participant</div></div>
+      <div class="achievement-card reveal"><div class="achievement-icon">👑</div><div class="achievement-title">Student Leadership Award</div></div>
+      <div class="achievement-card reveal"><div class="achievement-icon">🚀</div><div class="achievement-title">Best Software Prototype</div></div>
+      <div class="achievement-card reveal"><div class="achievement-icon">🎯</div><div class="achievement-title">IT Skills Challenge Top Performer</div></div>
+      <div class="achievement-card reveal"><div class="achievement-icon">🌐</div><div class="achievement-title">Web Dev Competition Finalist</div></div>
+      <div class="achievement-card reveal"><div class="achievement-icon">📚</div><div class="achievement-title">Academic Merit Award</div></div>
+      <div class="achievement-card reveal"><div class="achievement-icon">💡</div><div class="achievement-title">Innovation Showcase Participant</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><i class="fas fa-certificate"></i> Certifications</div>
+      <h2 class="section-title">Professional <span>Certifications</span></h2>
+      <p class="section-subtitle">Industry-recognized certifications that validate technical skills and commitment to professional development.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="certs-grid">
+      <div class="cert-card reveal"><div class="cert-icon"><i class="fas fa-mobile-alt"></i></div><div><div class="cert-name">Responsive Web Design Certification</div><span class="cert-badge">freeCodeCamp</span></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><i class="fab fa-js"></i></div><div><div class="cert-name">JavaScript Fundamentals Certification</div><span class="cert-badge">Coursera</span></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><i class="fab fa-php"></i></div><div><div class="cert-name">PHP Development Certification</div><span class="cert-badge">Udemy</span></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><i class="fab fa-laravel"></i></div><div><div class="cert-name">Laravel Framework Certification</div><span class="cert-badge">Laracasts</span></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><i class="fas fa-database"></i></div><div><div class="cert-name">MySQL Database Administration</div><span class="cert-badge">Oracle Academy</span></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><i class="fab fa-git-alt"></i></div><div><div class="cert-name">Git & GitHub Professional Certification</div><span class="cert-badge">GitHub Learning Lab</span></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><i class="fab fa-html5"></i></div><div><div class="cert-name">Front-End Development Certification</div><span class="cert-badge">freeCodeCamp</span></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><i class="fas fa-project-diagram"></i></div><div><div class="cert-name">Database Design Fundamentals</div><span class="cert-badge">IBM SkillsBuild</span></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><i class="fas fa-universal-access"></i></div><div><div class="cert-name">Web Accessibility Certification</div><span class="cert-badge">W3C Initiative</span></div></div>
+      <div class="cert-card reveal"><div class="cert-icon"><i class="fas fa-paint-brush"></i></div><div><div class="cert-name">UI/UX Design Essentials</div><span class="cert-badge">Google UX Design</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><i class="fas fa-graduation-cap"></i> Education</div>
+      <h2 class="section-title">Academic <span>Background</span></h2>
+      <p class="section-subtitle">A solid educational foundation built on academic excellence and continuous growth.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="edu-timeline">
+      <div class="edu-card reveal">
+        <div class="edu-icon"><i class="fas fa-graduation-cap"></i></div>
+        <div class="edu-body">
+          <div class="edu-period">2024 – Present · 2nd Year</div>
+          <div class="edu-degree">Bachelor of Science in Information Technology</div>
+          <div class="edu-school">Davao del Norte State College · Section BSIT 2D · Panabo City, Davao del Norte</div>
+          <div class="edu-current"><span style="width:8px;height:8px;background:var(--primary);border-radius:50%;display:inline-block;"></span>Currently Enrolled</div>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-icon"><i class="fas fa-school"></i></div>
+        <div class="edu-body">
+          <div class="edu-period">Senior High School</div>
+          <div class="edu-degree">Information & Communications Technology Strand</div>
+          <div class="edu-school">With Honors · Technical-Vocational-Livelihood Track</div>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-icon"><i class="fas fa-book"></i></div>
+        <div class="edu-body">
+          <div class="edu-period">Secondary Education</div>
+          <div class="edu-degree">Junior High School Diploma</div>
+          <div class="edu-school">Completed with academic distinctions</div>
+        </div>
+      </div>
+      <div class="edu-card reveal">
+        <div class="edu-icon"><i class="fas fa-child"></i></div>
+        <div class="edu-body">
+          <div class="edu-period">Elementary Education</div>
+          <div class="edu-degree">Elementary School Diploma</div>
+          <div class="edu-school">Foundations of lifelong learning</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <strong class="stat-number" data-target="50">0</strong>
+      <span class="stat-label">Projects Completed</span>
+    </div>
+    <div class="stat-item reveal">
+      <strong class="stat-number" data-target="25">0</strong>
+      <span class="stat-label">Happy Clients</span>
+    </div>
+    <div class="stat-item reveal">
+      <strong class="stat-number" data-target="15">0</strong>
+      <span class="stat-label">Certificates Earned</span>
+    </div>
+    <div class="stat-item reveal">
+      <strong class="stat-number" data-target="12">0</strong>
+      <span class="stat-label">Technologies Learned</span>
+    </div>
+    <div class="stat-item reveal">
+      <strong class="stat-number" data-target="4">0</strong>
+      <span class="stat-label">Years in Technology</span>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><i class="fas fa-comments"></i> Testimonials</div>
+      <h2 class="section-title">What People <span>Say</span></h2>
+      <p class="section-subtitle">Feedback from instructors, clients, and collaborators who've seen Joelrey's work firsthand.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Joelrey is among the most dedicated and technically gifted students I've had the privilege to teach. His ability to grasp complex programming concepts quickly and apply them practically is truly remarkable. He brings genuine enthusiasm to every project and consistently produces work that goes beyond course requirements. I am confident he will excel in his professional career.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">RD</div>
+          <div>
+            <div class="testimonial-name">Prof. Ricardo Dela Cruz</div>
+            <div class="testimonial-role">BSIT Instructor, DNSC</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">I hired Joelrey to build a management system for my small business, and the results exceeded every expectation I had. He was professional, communicated clearly throughout the entire project, and delivered a polished product on time. The system he built is intuitive, fast, and exactly what we needed. I would not hesitate to work with him again on future projects.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">MS</div>
+          <div>
+            <div class="testimonial-name">Maria Santos</div>
+            <div class="testimonial-role">Business Owner & Client</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Working with Joelrey at TechNova has been an outstanding experience. He adapted to our development workflow incredibly fast, writes clean and well-documented code, and actively participates in team discussions. What sets him apart is his proactive attitude — he doesn't wait to be told what to do; he identifies opportunities and takes initiative. A true asset to any development team.</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">JR</div>
+          <div>
+            <div class="testimonial-name">James Reyes</div>
+            <div class="testimonial-role">Team Lead, TechNova Solutions</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+      <div class="testimonial-card reveal">
+        <div class="testimonial-quote">"</div>
+        <div class="testimonial-text">Joelrey is the kind of classmate who elevates everyone around him. Whenever I'm stuck on a coding problem, he explains concepts clearly and patiently without making you feel inadequate. His knowledge of Laravel and databases is impressive for a second-year student. He's also incredibly hardworking — always the last to leave the computer lab during project season!</div>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">AL</div>
+          <div>
+            <div class="testimonial-name">Angela Lim</div>
+            <div class="testimonial-role">BSIT Classmate, DNSC</div>
+            <div class="testimonial-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header reveal">
+      <div class="section-label"><i class="fas fa-paper-plane"></i> Contact</div>
+      <h2 class="section-title">Get In <span>Touch</span></h2>
+      <p class="section-subtitle">Have a project in mind or want to collaborate? I'd love to hear from you. Let's build something amazing together.</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-info reveal-left">
+        <div class="contact-cards">
+          <div class="contact-card">
+            <div class="contact-card-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="contact-card-label">Phone</div>
+              <div class="contact-card-value"><a href="tel:09948155495" style="color:inherit;text-decoration:none;">+63 994 815 5495</a></div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-card-label">Email</div>
+              <div class="contact-card-value"><a href="mailto:joelreyluma@gmail.com" style="color:inherit;text-decoration:none;">joelreyluma@gmail.com</a></div>
+            </div>
+          </div>
+          <div class="contact-card">
+            <div class="contact-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+            <div>
+              <div class="contact-card-label">Address</div>
+              <div class="contact-card-value">Bandulon Street, Salvacion, Panabo City, Davao del Norte, Philippines</div>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:24px;">
+          <div style="font-weight:700;font-size:.88rem;color:var(--text-secondary);margin-bottom:12px;text-transform:uppercase;letter-spacing:.08em;">Follow Me</div>
+          <div class="contact-social">
+            <a href="https://facebook.com/joelreyluma" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="https://github.com/joelreyluma" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/joelreyluma" target="_blank" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="mailto:joelreyluma@gmail.com" title="Email"><i class="fas fa-envelope"></i></a>
+          </div>
+        </div>
+        <div class="map-placeholder">
+          <i class="fas fa-map-marked-alt"></i>
+          <span>Panabo City, Davao del Norte</span>
+          <span style="font-size:.78rem;">Philippines 🇵🇭</span>
+        </div>
+      </div>
+      <div class="contact-form reveal-right">
+        <h3 style="font-family:'Syne',sans-serif;font-size:1.3rem;margin-bottom:24px;">Send a Message</h3>
+        <div id="formSuccess" class="form-success">✅ Thank you! Your message has been sent successfully. I'll get back to you soon.</div>
+        <form id="contactForm" onsubmit="submitForm(event)">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">First Name *</label>
+              <input type="text" class="form-control" id="firstName" placeholder="John" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name *</label>
+              <input type="text" class="form-control" id="lastName" placeholder="Doe" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address *</label>
+            <input type="email" class="form-control" id="email" placeholder="john@example.com" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject *</label>
+            <input type="text" class="form-control" id="subject" placeholder="Project Collaboration" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message *</label>
+            <textarea class="form-control" id="message" placeholder="Tell me about your project or how I can help you..." required></textarea>
+          </div>
+          <button type="submit" class="form-submit"><i class="fas fa-paper-plane"></i> Send Message</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="footer-logo">Joelrey Luma</div>
+        <p>BSIT 2D Student & Full Stack Developer at Davao del Norte State College. Passionate about building digital solutions that make a difference. Open to internships, freelance projects, and collaborations.</p>
+        <div class="footer-social" style="margin-top:16px;">
+          <a href="https://facebook.com/joelreyluma" target="_blank"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://github.com/joelreyluma" target="_blank"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/joelreyluma" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+          <a href="mailto:joelreyluma@gmail.com"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Quick Links</div>
+        <ul class="footer-links">
+          <li><a href="#about">About Me</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#achievements">Achievements</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact Info</div>
+        <ul class="footer-links">
+          <li><i class="fas fa-phone" style="width:16px;"></i> +63 994 815 5495</li>
+          <li><i class="fas fa-envelope" style="width:16px;"></i> joelreyluma@gmail.com</li>
+          <li><i class="fas fa-map-marker-alt" style="width:16px;"></i> Panabo City, Davao del Norte</li>
+          <li style="margin-top:8px;"><i class="fas fa-graduation-cap" style="width:16px;"></i> DNSC – BSIT 2D</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 <strong style="color:#fff;">Joelrey Luma</strong> | BSIT 2D · Davao del Norte State College</p>
+      <p>Bandulon Street, Salvacion, Panabo City, Davao del Norte · All Rights Reserved</p>
+    </div>
+  </div>
+</footer>
+
+<!-- SCROLL TO TOP -->
+<button id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fas fa-chevron-up"></i></button>
+
+<script>
+// Loader
+window.addEventListener('load',()=>{
+  setTimeout(()=>{
+    const loader=document.getElementById('loader');
+    loader.style.opacity='0';
+    setTimeout(()=>loader.style.display='none',500);
+  },1800);
+});
+
+// Nav scroll
+window.addEventListener('scroll',()=>{
+  const nav=document.getElementById('navbar');
+  if(window.scrollY>50) nav.classList.add('scrolled');
+  else nav.classList.remove('scrolled');
+  const st=document.getElementById('scrollTop');
+  if(window.scrollY>400) st.classList.add('visible');
+  else st.classList.remove('visible');
+});
+
+// Mobile menu
+const menuBtn=document.getElementById('menuBtn');
+const mobileMenu=document.getElementById('mobileMenu');
+const closeMenu=document.getElementById('closeMenu');
+menuBtn.addEventListener('click',()=>mobileMenu.classList.add('open'));
+closeMenu.addEventListener('click',()=>mobileMenu.classList.remove('open'));
+function closeMobile(){mobileMenu.classList.remove('open');}
+
+// Typing effect
+const phrases=['Full Stack Developer','BSIT 2D Student','Web Application Builder','Laravel & PHP Expert','UI/UX Enthusiast','Tech Innovator'];
+let phraseIdx=0,charIdx=0,deleting=false;
+function type(){
+  const el=document.getElementById('typingEl');
+  const phrase=phrases[phraseIdx];
+  if(!deleting){
+    el.innerHTML=phrase.substring(0,charIdx+1)+'<span class="cursor"></span>';
+    charIdx++;
+    if(charIdx===phrase.length){setTimeout(()=>{deleting=true;type();},1800);return;}
+  }else{
+    el.innerHTML=phrase.substring(0,charIdx-1)+'<span class="cursor"></span>';
+    charIdx--;
+    if(charIdx===0){deleting=false;phraseIdx=(phraseIdx+1)%phrases.length;}
+  }
+  setTimeout(type,deleting?60:100);
+}
+setTimeout(type,2000);
+
+// Reveal on scroll
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('visible');
+      // Skill bars
+      if(e.target.classList.contains('skill-card')){
+        const fill=e.target.querySelector('.skill-fill');
+        const pct=e.target.dataset.percent||'0';
+        setTimeout(()=>fill.style.width=pct+'%',200);
+      }
+      // Counters
+      if(e.target.querySelector('.stat-number')){
+        const num=e.target.querySelector('.stat-number');
+        const target=parseInt(num.dataset.target);
+        let cur=0;
+        const step=target/60;
+        const interval=setInterval(()=>{
+          cur+=step;
+          if(cur>=target){cur=target;clearInterval(interval);}
+          num.textContent=Math.floor(cur)+'+';
+        },25);
+      }
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.reveal,.reveal-left,.reveal-right,.skill-card,.stat-item').forEach(el=>observer.observe(el));
+
+// Project filter
+function filterProjects(cat,btn){
+  document.querySelectorAll('.filter-tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.project-card').forEach(card=>{
+    if(cat==='all'||card.dataset.cat.includes(cat)){
+      card.style.display='flex';
+      card.style.opacity='1';
+    }else{
+      card.style.display='none';
+    }
+  });
+}
+
+// Form submission
+function submitForm(e){
+  e.preventDefault();
+  const f=document.getElementById('firstName').value;
+  const l=document.getElementById('lastName').value;
+  const em=document.getElementById('email').value;
+  const sub=document.getElementById('subject').value;
+  const msg=document.getElementById('message').value;
+  if(!f||!l||!em||!sub||!msg){alert('Please fill in all required fields.');return;}
+  const emailRegex=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if(!emailRegex.test(em)){alert('Please enter a valid email address.');return;}
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+</script>
+</body>
+</html>
